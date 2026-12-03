@@ -82,58 +82,20 @@ Implemented using a custom doubly-linked list with a hash map for fast lookup/re
 
 
 
-🌐 HTTP API
+## HTTP API
 
-Server
+Run `server.HttpTaskServer` to start the in-memory API on port 8080. With a fresh server, create a task, open it by ID, and check the history:
 
-Implemented via HttpServer (Java built-in), listening on a predefined port.
+```sh
+curl -i http://localhost:8080/tasks \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Review backlog","description":"Triage open tasks","status":"NEW","startTime":"15.01.2030 10:00:00","duration":30}'
 
-Endpoints
+curl http://localhost:8080/tasks/1
+curl http://localhost:8080/history
+```
 
-Tasks
-
-GET /tasks/task – Get all tasks
-
-POST /tasks/task – Add or update a task
-
-GET /tasks/task?id={id} – Get a specific task
-
-DELETE /tasks/task?id={id} – Delete a specific task
-
-
-Epics
-
-GET /tasks/epic
-
-POST /tasks/epic
-
-GET /tasks/epic?id={id}
-
-DELETE /tasks/epic?id={id}
-
-
-Subtasks
-
-GET /tasks/subtask
-
-POST /tasks/subtask
-
-GET /tasks/subtask?id={id}
-
-DELETE /tasks/subtask?id={id}
-
-GET /tasks/subtask/epic?id={epicId} – Get all subtasks of an epic
-
-
-Other
-
-GET /tasks – Get all prioritized tasks
-
-GET /tasks/history – Get access history
-
-
-
-
+Replace `1` with the ID returned by the create request if it differs. Task duration is given in minutes. Other endpoint roots are `/epics`, `/subtasks`, and `/prioritized`.
 
 🧪 Testing
 
